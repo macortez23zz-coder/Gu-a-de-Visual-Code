@@ -1,0 +1,202 @@
+:root {
+    --rosa: #ff6fa5;
+    --rosa-suave: #ffe3ef;
+    --celeste: #4fb8e0;
+    --celeste-suave: #e3f6fd;
+    --negro: #1c1c1c;
+    --blanco: #ffffff;
+    --gris: #6b6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, var(--rosa-suave), var(--celeste-suave));
+    color: var(--negro);
+    min-height: 100vh;
+}
+
+/* --- Landing pública --- */
+.landing {
+    max-width: 600px;
+    margin: 6rem auto;
+    text-align: center;
+    background: var(--blanco);
+    border: 3px solid var(--negro);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    box-shadow: 10px 10px 0 var(--rosa);
+}
+.landing h1 { font-size: 2.2rem; }
+.landing p { color: var(--gris); }
+
+.botones-landing {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.boton {
+    background: var(--negro);
+    color: var(--blanco);
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+.boton:hover { background: var(--rosa); }
+
+.boton-secundario {
+    background: var(--celeste);
+}
+.boton-secundario:hover { background: var(--rosa); }
+
+/* --- Tarjetas de auth y formularios --- */
+.tarjeta {
+    background: var(--blanco);
+    border: 3px solid var(--negro);
+    border-radius: 14px;
+    padding: 2rem 2.5rem;
+    max-width: 420px;
+    margin: 4rem auto;
+    box-shadow: 8px 8px 0 var(--celeste);
+}
+.tarjeta-ancha { max-width: 640px; }
+
+h1 {
+    margin-top: 0;
+    border-bottom: 3px solid var(--rosa);
+    padding-bottom: 0.5rem;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--gris);
+    font-size: 0.9rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+    border: 2px solid var(--celeste);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--rosa); }
+
+.contador {
+    display: block;
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--gris);
+    margin-top: 0.2rem;
+}
+
+button {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--negro);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { background: var(--rosa); }
+
+.volver {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--celeste);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.link-borrar-form {
+    display: block;
+    margin-top: 0.8rem;
+    color: var(--rosa);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.aviso {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+.aviso-ok { background: var(--celeste-suave); border: 2px solid var(--celeste); }
+.aviso-error { background: var(--rosa-suave); border: 2px solid var(--rosa); }
+
+/* --- Barra superior del panel --- */
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blanco);
+    padding: 1rem 2rem;
+    border-bottom: 3px solid var(--negro);
+}
+.marca { font-weight: bold; font-style: italic; font-size: 1.2rem; }
+.usuario { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; }
+.usuario a { color: var(--rosa); text-decoration: none; font-weight: 600; }
+
+/* --- Panel de apuntes --- */
+.contenedor {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.buscador {
+    margin-bottom: 1.2rem;
+    border: 2px solid var(--celeste);
+}
+
+.vacio { color: var(--gris); text-align: center; margin-top: 2rem; }
+
+.fila-apunte {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blanco);
+    border-left: 6px solid var(--celeste);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    text-decoration: none;
+    color: var(--negro);
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.05);
+    transition: transform 0.15s ease;
+}
+.fila-apunte:nth-child(even) { border-left-color: var(--rosa); }
+.fila-apunte:hover { transform: translateX(4px); }
+.fila-apunte p { margin: 0.2rem 0 0; color: var(--gris); font-size: 0.85rem; }
+
+.borrar {
+    color: var(--rosa);
+    font-weight: bold;
+    padding: 0.3rem 0.6rem;
+}
+.borrar:hover { color: var(--negro); }

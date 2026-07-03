@@ -1,0 +1,392 @@
+/* =========================================================
+   Sistema de diseño — "Cuaderno de laboratorio de código"
+   Paleta: papel salvia + tinta verde-carbón + jade + óxido
+========================================================= */
+:root {
+  --paper: #eef1ea;
+  --paper-2: #e2e8dc;
+  --ink: #16231d;
+  --ink-soft: #37453d;
+  --muted: #64715e;
+  --line: #c9d1bd;
+  --accent: #1f7a5c;     /* jade */
+  --accent-soft: #d9ece2;
+  --rust: #c2551c;       /* óxido — segundo acento */
+  --rust-soft: #f3ddca;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --space-md: 1.5rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    linear-gradient(var(--paper) 1px, transparent 1px) 0 0 / 100% 28px,
+    var(--paper);
+  line-height: 1.65;
+}
+
+/* ===== Header / pestañas de carpeta ===== */
+.site-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px 40px 0;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+
+.site-header .logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -.01em;
+  padding-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-mark {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.site-header nav {
+  margin-left: auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.tabs a {
+  display: inline-block;
+  color: #c8d1c4;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  padding: 10px 20px 12px;
+  border-radius: 8px 8px 0 0;
+  transition: background .2s ease, color .2s ease;
+}
+
+.tabs a:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.tabs a.tab-activa {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  padding: 56px 40px 48px;
+  background: var(--accent);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.hero-chica {
+  padding: 40px 40px 36px;
+}
+
+.hero-numeral {
+  position: absolute;
+  right: 24px;
+  top: -18px;
+  font-family: var(--font-display);
+  font-size: 140px;
+  font-weight: 700;
+  color: rgba(255,255,255,.10);
+  line-height: 1;
+  user-select: none;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #cdeadd;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  max-width: 640px;
+  animation: subeEntra .5s ease-out;
+}
+
+.hero-lede {
+  margin-top: 16px;
+  max-width: 460px;
+  color: #dcf0e6;
+  font-size: 15px;
+}
+
+@keyframes subeEntra {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Layout principal (Grid) ===== */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-md) 40px 64px;
+}
+
+.main-simple {
+  display: block;
+  max-width: 640px;
+}
+
+.main-simple .ficha { margin-bottom: 20px; }
+
+.proyectos-col h2,
+main section h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: #fff;
+}
+
+/* ===== Fichas (tarjeta firma: círculo troquelado) ===== */
+.ficha, .sidebar {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px 22px 34px;
+}
+
+.punch {
+  position: absolute;
+  left: 12px;
+  top: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 0 -1px var(--paper), 0 24px 0 0 var(--line);
+}
+
+/* ===== Grid de proyectos (Flexbox) ===== */
+.proyectos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.proyecto {
+  flex: 1 1 220px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.proyecto:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px -8px rgba(31,122,92,.35);
+}
+
+.proyecto h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 10px 0 6px;
+}
+
+.proyecto p {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.proyecto code {
+  font-family: var(--font-mono);
+  background: var(--paper-2);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.pill-js { background: var(--rust-soft); color: var(--rust); }
+.pill-api { background: var(--accent-soft); color: var(--accent); }
+
+/* ===== Sidebar ===== */
+.sidebar .lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.stack-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.stack-list li::before {
+  content: '→ ';
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+/* ===== Sobre mí ===== */
+main dl dt {
+  font-weight: 600;
+  margin-top: 8px;
+  font-size: 14px;
+}
+main dl dt:first-child { margin-top: 0; }
+main dl dd { color: var(--muted); margin-left: 12px; font-size: 13.5px; }
+
+.skills { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.skills li::before { content: '✓ '; color: var(--accent); font-weight: 600; }
+.dim { color: var(--muted); font-size: 12.5px; }
+
+/* ===== Formulario contacto ===== */
+.form-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-contacto label {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.form-contacto input,
+.form-contacto textarea {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--paper);
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.form-contacto input:focus,
+.form-contacto textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.form-contacto textarea { min-height: 110px; resize: vertical; }
+
+.form-contacto button {
+  margin-top: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background .2s ease;
+}
+
+.form-contacto button:hover { background: var(--accent); }
+
+/* ===== Footer ===== */
+footer {
+  padding: 24px 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  border-top: 1px solid var(--line);
+}
+
+/* ===== Accesibilidad: foco visible ===== */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===== Breakpoints (mobile-first) ===== */
+
+/* Tablet: 640px – 1024px */
+@media (min-width: 640px) and (max-width: 1024px) {
+  main { grid-template-columns: 1fr; }
+  .proyecto { flex: 1 1 45%; }
+  .hero-numeral { font-size: 100px; }
+}
+
+/* Móvil: <640px */
+@media (max-width: 640px) {
+  .site-header { padding: 16px 20px 0; }
+  .tabs a { padding: 8px 12px 10px; font-size: 11px; }
+  .hero { padding: 40px 20px 32px; }
+  .hero-numeral { font-size: 72px; right: 12px; top: -8px; }
+  main { grid-template-columns: 1fr; padding: var(--space-md) 20px 48px; }
+  .proyecto { flex: 1 1 100%; }
+  footer { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 { animation: none; }
+  .proyecto { transition: none; }
+}

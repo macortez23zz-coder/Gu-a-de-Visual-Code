@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Promedio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="contenedor">
+    <header class="app-header">
+      <span class="eyebrow">Ej 1.4 · JavaScript DOM</span>
+      <h1>Calculadora de Promedio</h1>
+      <p class="lede">Agrega tus materias con su nota y peso; el promedio ponderado se recalcula solo.</p>
+    </header>
+
+    <form id="form-materia" class="ficha">
+      <span class="punch"></span>
+      <div class="campo">
+        <label for="nombre">Materia</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. Programación I" required>
+      </div>
+      <div class="campo campo-corto">
+        <label for="nota">Nota</label>
+        <input type="number" id="nota" name="nota" placeholder="0–10" step="0.1" min="0" max="10" required>
+      </div>
+      <div class="campo campo-corto">
+        <label for="peso">Peso %</label>
+        <input type="number" id="peso" name="peso" placeholder="0–100" min="1" max="100" required>
+      </div>
+      <button type="submit">+ Agregar</button>
+    </form>
+
+    <p id="error" class="error" hidden></p>
+
+    <div class="ficha tabla-wrap">
+      <span class="punch"></span>
+      <table>
+        <thead>
+          <tr>
+            <th>Materia</th>
+            <th>Nota</th>
+            <th>Peso</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody-materias"></tbody>
+      </table>
+      <p id="vacio" class="vacio">Aún no has agregado materias.</p>
+    </div>
+
+    <div id="resultado" class="resultado">
+      <div>
+        <div class="lbl">Promedio ponderado</div>
+        <div id="promedio" class="valor">0.00</div>
+      </div>
+      <div id="estado" class="estado"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

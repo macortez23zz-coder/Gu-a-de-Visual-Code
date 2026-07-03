@@ -1,0 +1,108 @@
+:root {
+    --rosa: #ff6fa5;
+    --rosa-suave: #ffe3ef;
+    --celeste: #4fb8e0;
+    --celeste-suave: #e3f6fd;
+    --negro: #1c1c1c;
+    --blanco: #ffffff;
+    --gris: #6b6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, var(--rosa-suave), var(--celeste-suave));
+    color: var(--negro);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border: 3px solid var(--negro);
+    border-radius: 14px;
+    padding: 2rem 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 8px 8px 0 var(--celeste);
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
+    border-bottom: 3px solid var(--rosa);
+    padding-bottom: 0.5rem;
+}
+
+form { text-align: left; }
+
+label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--gris);
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+    border: 2px solid var(--celeste);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+input:focus { outline: none; border-color: var(--rosa); }
+
+button {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--negro);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { background: var(--rosa); }
+
+.volver {
+    display: inline-block;
+    margin-top: 1.2rem;
+    color: var(--celeste);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.aviso {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-align: left;
+}
+.aviso-ok { background: var(--celeste-suave); border: 2px solid var(--celeste); }
+.aviso-error { background: var(--rosa-suave); border: 2px solid var(--rosa); }
+
+.detalle { color: var(--gris); }
+
+.boton-salir {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--rosa);
+    color: var(--blanco);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: bold;
+}
+.boton-salir:hover { background: var(--negro); }

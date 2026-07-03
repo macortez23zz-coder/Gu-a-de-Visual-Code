@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto · [TU NOMBRE]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><span class="logo-mark">◆</span>[TU NOMBRE]</div>
+    <nav aria-label="principal">
+      <ul class="tabs">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="contacto.html" class="tab-activa">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero hero-chica">
+    <span class="hero-numeral">03</span>
+    <p class="eyebrow">Hablemos</p>
+    <h1>Contáctame</h1>
+  </section>
+
+  <main class="main-simple">
+    <form class="ficha form-contacto">
+      <span class="punch"></span>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 [TU NOMBRE]. Proyecto académico — INDEL.</p>
+  </footer>
+</body>
+</html>
